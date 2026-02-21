@@ -7,7 +7,7 @@ import "sileo/styles.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <Toaster position="top-center" />
+    <Toaster />
     <App />
   </StrictMode>,
 );

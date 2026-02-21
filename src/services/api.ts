@@ -42,6 +42,6 @@ export const applyJob = async (
     return res.status;
   } catch (error) {
     console.error(error);
-    return 500;
+    throw new Error();
   }
 };

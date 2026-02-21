@@ -12,26 +12,11 @@ const JobCard = ({ job }: JobCardProps) => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    try {
-      if (!repoUrl) return;
+    if (!repoUrl) return;
 
-      const res = await applyJob(job.id, repoUrl);
-
-      if (res !== 200) {
-        return sileo.error({
-          title: "¡ERROR!",
-          description: `Hubo un error en la postulación para ${job.title}`,
-          position: "top-right",
-          duration: 5000,
-          fill: "black",
-          styles: {
-            title: "text-white! font-bold text-sm tracking-tight",
-            description: "text-white! text-xs mt-1 leading-relaxed",
-          },
-        });
-      }
-
-      sileo.success({
+    sileo.promise(applyJob(job.id, repoUrl), {
+      loading: { title: "Cargando..." },
+      success: {
         title: "¡Postulación Enviada!",
         description: `Te postulaste con éxito para ${job.title}`,
         position: "top-right",
@@ -41,11 +26,8 @@ const JobCard = ({ job }: JobCardProps) => {
           title: "text-white! font-bold text-sm tracking-tight",
           description: "text-white! text-xs mt-1 leading-relaxed",
         },
-      });
-      setRepoUrl("");
-    } catch (error) {
-      console.error(error);
-      sileo.error({
+      },
+      error: {
         title: "¡ERROR!",
         description: `Hubo un error en la postulación para ${job.title}`,
         position: "top-right",
@@ -55,8 +37,10 @@ const JobCard = ({ job }: JobCardProps) => {
           title: "text-white! font-bold text-sm tracking-tight",
           description: "text-white! text-xs mt-1 leading-relaxed",
         },
-      });
-    }
+      },
+    });
+
+    setRepoUrl("");
   };
 
   return (
